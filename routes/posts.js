@@ -45,7 +45,7 @@ router.get('/:id', async (req, res) => {
 
     //const { id } = req.params
 
-    const post = await Post.findOneById({ _id: req.params.id });
+    const post = await Post.findById(req.params.id);
     if (!post) {
         return res.status(404).json({ error: 'Post not found' })
     }
@@ -64,7 +64,7 @@ router.put('/:id', async (req, res) => {
     //const { id } = req.params
 
     try {
-        const post = await Post.findByIdAndUpdate({ _id: req.params.id }, req.body, {
+        const post = await Post.findByIdAndUpdate(req.params.id, req.body, {
             new: true,
             runValidators: true,
         });
@@ -86,7 +86,7 @@ router.delete('/:id', async (req, res) => {
         return res.status(400).json({ error: 'Invalid post id' });
     }
     try {
-        const post = await Post.findByIdAndDelete({ _id: req.params.id });
+        const post = await Post.findByIdAndDelete(req.params.id);
         if (!post) {
             return res.status(404).json({ error: 'Post not found' });
         }
