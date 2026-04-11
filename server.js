@@ -16,7 +16,21 @@ async function connectToDatabase() {
   // 1) Check that process.env.MONGODB_URI exists.
   // 2) Call mongoose.connect(process.env.MONGODB_URI, { dbName: 'blog' }).
   // 3) Log success and handle possible errors.
-  console.log('TODO: implement connectToDatabase()');
+
+  // 1. Verify that .env exists
+    if (!process.env.MONGODB_URI) {
+    console.warn('MONGODB_URI is missing. Create a .env file before testing database features.');
+    return;
+    }
+    // Tasks 2 and 3
+    try {
+        // 2. Call mongoose to connect to db and log successful connection
+        await mongoose.connect(process.env.MONGODB_URI, { dbName: 'blog' });
+        console.log("Connected to MongoDB");
+    } catch (error) {
+        // 3. Handles error
+        console.error('MongoDB connection error:', error.message);
+    }
 }
 
 app.locals.publicDir = publicDir;
