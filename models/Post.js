@@ -7,7 +7,6 @@ const postSchema = new mongoose.Schema(
     author: { type: String, required: true, trim: true }
   },
   {
-    // TODO (student): Keep timestamps enabled (or decide based on requirements).
     timestamps: true
   }
   
